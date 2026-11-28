@@ -4,7 +4,9 @@
 One standard template, per-person fields in ``people.json`` (this folder). Outputs:
 
 * ``signatures.json``  the ``signature_html`` / ``signature_text`` pair per sender, in the shape the
-  persona-outreach sender profiles consume (STR-PLAN-079 C6, ``senders.py`` ``SenderConfig``).
+  persona-outreach sender profiles consume (STR-PLAN-079 C6, ``senders.py`` ``SenderConfig``), plus the
+  ``signature_html_first_touch`` / ``signature_text_first_touch`` pair (D32: no LinkedIn, one website link)
+  for touch 1; the full pair stays for touch 2+ and manual mail.
 * ``preview/<sender_id>.html``  a browsable preview (light and dark panels) of each signature.
 * ``preview/<sender_id>.txt``   the plain-text twin.
 * ``install/<sender_id>[-reply].html`` clean copy-and-paste pages for Outlook.
@@ -100,8 +102,32 @@ def _link(href: str, label: str) -> str:
             f'target="_blank">{html.escape(label)}</a>')
 
 
-def render(person: dict) -> tuple[str, str]:
-    """Return (signature_html, signature_text) for one person."""
+WEB_HREF = re.compile(r"""href\s*=\s*["']\s*https?://""", re.IGNORECASE)
+WEB_URL_TEXT = re.compile(r"https?://\S+|(?<![/.\w])www\.\S+|linkedin\.com\S*", re.IGNORECASE)
+
+
+def first_touch_link_problems(markup: str, text: str) -> list[str]:
+    """D32: the first-touch variant carries at most ONE http(s) link and no LinkedIn anywhere."""
+    problems = []
+    hrefs = len(WEB_HREF.findall(markup))
+    if hrefs > 1:
+        msg = f"{hrefs} http(s) links in the html; first touch allows one (the website)"
+        problems.append(msg)
+    if re.search(r"linkedin", markup + text, re.IGNORECASE):
+        problems.append("LinkedIn appears in the first-touch variant")
+    urls = len(WEB_URL_TEXT.findall(text))
+    if urls > 1:
+        problems.append(f"{urls} URLs in the text twin; first touch allows one")
+    return problems
+
+
+def render(person: dict, first_touch: bool = False) -> tuple[str, str]:
+    """Return (signature_html, signature_text) for one person.
+
+    ``first_touch`` (D32, 2026-11-28): the cold first email drops the LinkedIn link and text and links
+    the website's final URL (``first_touch_website_url``, no redirect); the full signature serves touch 2+
+    and manual mail.
+    """
     name = person["name"]
     # Titles are deliberately omitted from the team standard.
     rows, text = [], [name, "Stromy | Intelligence, Orchestrated."]
@@ -118,9 +144,11 @@ def render(person: dict) -> tuple[str, str]:
     if person.get("email"):
         row(_link(f"mailto:{person['email']}", person["email"]))
         text.append(person["email"])
-    row(_link(person["website_url"], person["website_label"]))
-    text.append(person["website_url"])
-    if person.get("linkedin"):
+    site_url = (person.get("first_touch_website_url") or person["website_url"]) if first_touch else person["website_url"]
+    site_label = (person.get("first_touch_website_label") or person["website_label"]) if first_touch else person["website_label"]
+    row(_link(site_url, site_label))
+    text.append(site_url)
+    if person.get("linkedin") and not first_touch:
         row(_link(person["linkedin"], "LinkedIn"))
         text.append(f"LinkedIn {person['linkedin']}")
 
@@ -195,6 +223,7 @@ def build() -> dict:
     out = {}
     for p in load_people():
         sig_html, sig_text = render(p)
+        ft_html, ft_text = render(p, first_touch=True)
         pending = [field for field in p.get("pending_fields", [])
                    if not ((field == "sending_email" and p.get("email"))
                            or (field == "linkedin_identity" and p.get("linkedin")))]
@@ -206,6 +235,7 @@ def build() -> dict:
             "ready": not pending and not (PLACEHOLDER.search(sig_html) or PLACEHOLDER.search(sig_text)),
             "pending_fields": pending,
             "signature_html": themed(sig_html), "signature_text": sig_text,
+            "signature_html_first_touch": themed(ft_html), "signature_text_first_touch": ft_text,
             "dark_html": themed(sig_html, dark=True),
             "reply_html": themed(render_reply(p)),
             "reply_text": f'{p["name"]} · Stromy\n' + " · ".join(
@@ -311,17 +341,24 @@ def main() -> int:
     for sid, e in built.items():
         try:
             local_validate(e["signature_html"])
+            local_validate(e["signature_html_first_touch"])
             if authoritative:
                 authoritative(e["signature_html"])
+                authoritative(e["signature_html_first_touch"])
         except ValueError as exc:
             problems.append(f"{sid}: {exc}")
+        problems.extend(f"{sid}: first-touch variant: {issue}" for issue in
+                        first_touch_link_problems(e["signature_html_first_touch"], e["signature_text_first_touch"]))
+        # negative control: the same rule must reject the full variant when it carries LinkedIn or a second link
+        if "linkedin" in e["signature_html"].lower() and not first_touch_link_problems(e["signature_html"], e["signature_text"]):
+            problems.append(f"{sid}: first-touch link check passed the full variant (the check cannot fail)")
         if not e["ready"]:
             msg = f"{sid}: confirm {', '.join(e['pending_fields']) or 'unresolved placeholder'} (people.json)"
             if args.require_ready and sid in selected:
                 problems.append(msg)
             else:
                 print("WARN " + msg)
-        if len(e["signature_html"]) > 5000:
+        if len(e["signature_html"]) > 5000 or len(e["signature_html_first_touch"]) > 5000:
             problems.append(f"{sid}: html over 5000 chars (transport-rule limit)")
     for path, rendered in output_files(built).items():
         if args.check:
