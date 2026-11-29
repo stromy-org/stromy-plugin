@@ -151,17 +151,17 @@
     },
     {
       "name": "logo.svg",
-      "sha256": "4021e74f6f0c335c9a1f24a10abb269017291911f0317bf053f6402bc4412aa3",
+      "sha256": "627a6d28f12c6889d619124d5dc4c96b3fecf1eead0fd4624599231254ef3425",
       "mime": "image/svg+xml"
     },
     {
       "name": "logo_mono.svg",
-      "sha256": "d74b54df7b24ff4b253fa136e6a0b9b80ee01eefdf2f459b5bd0d33cf496e802",
+      "sha256": "51841d929d58453a9d0adc874bb34579508abefa4fff24f49a615f2059ebb4ac",
       "mime": "image/svg+xml"
     },
     {
       "name": "logo_tagline.svg",
-      "sha256": "24cf1313395e1d1da945f47b4671a010401017a23df1ec6560f33e4b3b161a3c",
+      "sha256": "d084d76c927e83c1283d43c3639d789720083bec9e88b809ed7234b1467b06f5",
       "mime": "image/svg+xml"
     },
     {
@@ -171,7 +171,7 @@
     },
     {
       "name": "logo_white.svg",
-      "sha256": "516a84bf2ef0b1ba5f123b5df699df2fb39fef4910bb29ca59d5959f0830c458",
+      "sha256": "db941dd3a3a883959b293f3a026d9473eaa83dd71405d74b61e118da6cd190e6",
       "mime": "image/svg+xml"
     },
     {
@@ -196,12 +196,12 @@
     },
     {
       "name": "secondary.svg",
-      "sha256": "eb22dc253281e1eceed3078e0c6f910096f0576b7aea61c3ef3f3f861efee6f8",
+      "sha256": "412c27d0767a8ff089a530010c09b351819b9ccba359c0139d62c2826ead89fc",
       "mime": "image/svg+xml"
     },
     {
       "name": "secondary_white.svg",
-      "sha256": "c93eadc271ed5e257b729126bbea6605de2441a223c3f8a40d038bb0bc328299",
+      "sha256": "3e2a6d531043f236e3d3f244ed26d8b1c347981c210651355388f356620a0f38",
       "mime": "image/svg+xml"
     },
     {
