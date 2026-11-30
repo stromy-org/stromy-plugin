@@ -158,7 +158,9 @@ def render(person: dict, first_touch: bool = False) -> tuple[str, str]:
         # White card; actual client dark-mode recoloring still needs a received-mail check.
         f'<td valign="top" style="padding:8px 10px 8px 8px;width:{LOGO_W}px;">'
         f'<img src="{LOGO_URL}" width="{LOGO_W}" height="{LOGO_H}" alt="Stromy" border="0" '
-        f'style="display:block;border:0;outline:none;width:{LOGO_W}px;height:{LOGO_H}px;"></td>'
+        # Styled alt text: blocked-image clients draw it in their default font otherwise.
+        f'style="display:block;border:0;outline:none;width:{LOGO_W}px;height:{LOGO_H}px;'
+        f'font-family:{SERIF};font-size:16px;line-height:{LOGO_H}px;font-weight:bold;color:{AMETHYST};"></td>'
         # indigo rule
         f'<td class="stromy-rule" width="2" style="width:2px;background-color:{INDIGO};font-size:0;line-height:0;">&nbsp;</td>'
         '<td valign="top" style="padding:8px 8px 8px 10px;">'
