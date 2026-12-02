@@ -95,6 +95,42 @@ def local_validate(markup: str) -> None:
         src = ((m.group(1) or m.group(2)) if m else "").strip()
         if not src.lower().startswith("https://"):
             raise ValueError(f"image source {src[:40]!r} is not https")
+        alt_problem = blocked_image_problem(tag)
+        if alt_problem:
+            raise ValueError(alt_problem)
+
+
+# ---- blocked-image fallback (stricter than senders.py; every brand builder imports it) -------------
+# Many readers block remote images (Outlook for unknown senders, Proton, Thunderbird). The client then
+# draws the alt text inside the fixed logo box in its own default serif, and a long alt wraps out of
+# the box (ScaleUp, 2026-11-30). So the logo must carry a short alt styled as the wordmark.
+ATTR = r"""\b{}\s*=\s*(?:"([^"]*)"|'([^']*)')"""
+ALT_CHAR_EM = 0.62  # average bold sans/serif glyph width, in em; deliberately generous
+
+
+def _attr(tag: str, name: str) -> str | None:
+    m = re.search(ATTR.format(name), tag, re.IGNORECASE)
+    return (m.group(1) if m.group(1) is not None else m.group(2)) if m else None
+
+
+def blocked_image_problem(tag: str) -> str | None:
+    """Why this <img> would render badly with images blocked, or None when it degrades cleanly."""
+    alt = html.unescape(_attr(tag, "alt") or "").strip()
+    if not alt:
+        return "logo has no alt text; with images blocked the reader sees an empty box"
+    style = (_attr(tag, "style") or "").lower()
+    missing = [p for p in ("font-family", "font-size", "color") if not re.search(rf"(?:^|;)\s*{p}\s*:", style)]
+    if missing:
+        return (f"logo alt text is unstyled ({', '.join(missing)} missing); blocked-image clients draw it "
+                "in their default serif")
+    size = re.search(r"(?:^|;)\s*font-size\s*:\s*(\d+(?:\.\d+)?)px", style)
+    width = _attr(tag, "width")
+    if size and width and width.isdigit():
+        needed = len(alt) * float(size.group(1)) * ALT_CHAR_EM
+        if needed > int(width):
+            return (f"logo alt {alt!r} needs about {needed:.0f}px at {size.group(1)}px but the box is "
+                    f"{width}px; it wraps out of the box with images blocked. Shorten it or lower the size")
+    return None
 
 
 def _link(href: str, label: str) -> str:
