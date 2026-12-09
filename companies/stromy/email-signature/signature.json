@@ -282,6 +282,11 @@
     "manual_reply": "reply"
   },
   "activation": {
-    "campaigns": {}
+    "campaigns": {
+      "stromy-signature-seed": {
+        "state": "active",
+        "epoch": 1
+      }
+    }
   }
 }

@@ -59,7 +59,12 @@
       "manual_reply": "reply"
     },
     "activation": {
-      "campaigns": {}
+      "campaigns": {
+        "stromy-signature-seed": {
+          "state": "active",
+          "epoch": 1
+        }
+      }
     }
   },
   "emma": {
@@ -119,7 +124,12 @@
       "manual_reply": "reply"
     },
     "activation": {
-      "campaigns": {}
+      "campaigns": {
+        "stromy-signature-seed": {
+          "state": "active",
+          "epoch": 1
+        }
+      }
     }
   },
   "corentin": {
@@ -179,7 +189,12 @@
       "manual_reply": "reply"
     },
     "activation": {
-      "campaigns": {}
+      "campaigns": {
+        "stromy-signature-seed": {
+          "state": "active",
+          "epoch": 1
+        }
+      }
     }
   },
   "william-lenoir": {
@@ -242,7 +257,12 @@
       "manual_reply": "reply"
     },
     "activation": {
-      "campaigns": {}
+      "campaigns": {
+        "stromy-signature-seed": {
+          "state": "active",
+          "epoch": 1
+        }
+      }
     }
   }
 }
