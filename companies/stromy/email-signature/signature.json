@@ -1,0 +1,287 @@
+{
+  "_note": "Brand data for the shared signature generator (scripts/email_signature). Presentation tokens are email-safe literals (tokens.css: no web fonts).",
+  "identity": {
+    "name": "Stromy",
+    "company": "Stromy",
+    "show_role": false
+  },
+  "tokens": {
+    "name": "#31004F",
+    "accent": "#61009E",
+    "muted": "#6E6A75",
+    "ink": "#16161A",
+    "font_display": "Georgia, 'Times New Roman', serif",
+    "font_body": "Arial, Helvetica, sans-serif"
+  },
+  "logo": {
+    "url": "https://www.stromy.com.au/brand/stromy-signature-logo.png",
+    "width": 72,
+    "height": 55,
+    "alt": "Stromy",
+    "alt_font": "font_display",
+    "alt_size": 16
+  },
+  "sender_domains": [
+    "stromy.be",
+    "stromy.com.au",
+    "stromy.nl"
+  ],
+  "registry": "../people.json",
+  "discover_by_domain": true,
+  "pending": {
+    "mailbox": "present",
+    "resolved_by": {
+      "sending_email": "email",
+      "linkedin_identity": "linkedin"
+    }
+  },
+  "messages": {
+    "warn_suffix": " (people.json)",
+    "validator_label": "senders.py validator"
+  },
+  "legacy_checks": [
+    "signature_html",
+    "signature_html_first_touch"
+  ],
+  "catalog_keys": [
+    "sender_id",
+    "name",
+    "mailbox_role",
+    "mailbox",
+    "aliases",
+    "ready",
+    "pending_fields",
+    "signature_html",
+    "signature_text",
+    "signature_html_first_touch",
+    "signature_text_first_touch",
+    "dark_html",
+    "reply_html",
+    "reply_text",
+    "dark_reply_html"
+  ],
+  "layouts": {
+    "full": {
+      "link": "<a class=\"stromy-link\" href=\"[[href]]\" style=\"color:[[!t.accent]];text-decoration:none;\" target=\"_blank\">[[label]]</a>",
+      "first_touch_variant": true,
+      "html": "<table class=\"stromy-card\" role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" bgcolor=\"#FFFFFF\" style=\"border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;background-color:#FFFFFF;\"><tr><td valign=\"top\" style=\"padding:8px 10px 8px 8px;width:[[!logo.width]]px;\"><img src=\"[[!logo.url]]\" width=\"[[!logo.width]]\" height=\"[[!logo.height]]\" alt=\"[[logo.alt]]\" border=\"0\" style=\"display:block;border:0;outline:none;width:[[!logo.width]]px;height:[[!logo.height]]px;font-family:[[!t.font_display]];font-size:[[!logo.alt_size]]px;line-height:[[!logo.height]]px;font-weight:bold;color:[[!t.name]];\"></td><td class=\"stromy-rule\" width=\"2\" style=\"width:2px;background-color:[[!t.accent]];font-size:0;line-height:0;\">&nbsp;</td><td valign=\"top\" style=\"padding:8px 8px 8px 10px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;\"><tr><td class=\"stromy-name\" style=\"font-family:[[!t.font_display]];font-size:17px;line-height:22px;font-weight:bold;color:[[!t.name]];\">[[name]]</td></tr><tr><td class=\"stromy-meta\" style=\"font-family:[[!t.font_body]];font-size:11px;line-height:18px;letter-spacing:1px;color:[[!t.muted]];padding:0 0 6px 0;\">STROMY</td></tr><tr><td><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;\">[[!slot.rows]]</table></td></tr><tr><td class=\"stromy-tagline\" style=\"font-family:[[!t.font_display]];font-size:12px;line-height:18px;font-style:italic;color:[[!t.name]];padding:6px 0 0 0;\">Stromy &middot; Intelligence, Orchestrated.</td></tr></table></td></tr></table>",
+      "slots": {
+        "rows": {
+          "sep": "",
+          "items": [
+            {
+              "when": "phone",
+              "link": {
+                "href": "tel:[[phone_digits]]",
+                "label": "[[phone]]"
+              },
+              "html": "<tr><td style=\"padding:0 0 2px 0;font-family:[[!t.font_body]];font-size:12px;line-height:18px;color:[[!t.ink]];\" valign=\"top\">[[!link]]</td></tr>"
+            },
+            {
+              "when": "email",
+              "link": {
+                "href": "mailto:[[email]]",
+                "label": "[[email]]"
+              },
+              "html": "<tr><td style=\"padding:0 0 2px 0;font-family:[[!t.font_body]];font-size:12px;line-height:18px;color:[[!t.ink]];\" valign=\"top\">[[!link]]</td></tr>"
+            },
+            {
+              "link": {
+                "href": "[[site_url]]",
+                "label": "[[site_label]]"
+              },
+              "html": "<tr><td style=\"padding:0 0 2px 0;font-family:[[!t.font_body]];font-size:12px;line-height:18px;color:[[!t.ink]];\" valign=\"top\">[[!link]]</td></tr>"
+            },
+            {
+              "when": [
+                "linkedin",
+                "!first_touch"
+              ],
+              "link": {
+                "href": "[[linkedin]]",
+                "label": "LinkedIn"
+              },
+              "html": "<tr><td style=\"padding:0 0 2px 0;font-family:[[!t.font_body]];font-size:12px;line-height:18px;color:[[!t.ink]];\" valign=\"top\">[[!link]]</td></tr>"
+            }
+          ]
+        }
+      },
+      "text": {
+        "sep": "\n",
+        "items": [
+          {
+            "text": "[[name]]"
+          },
+          {
+            "text": "Stromy | Intelligence, Orchestrated."
+          },
+          {
+            "when": "phone",
+            "text": "[[phone]]"
+          },
+          {
+            "when": "email",
+            "text": "[[email]]"
+          },
+          {
+            "text": "[[site_url]]"
+          },
+          {
+            "when": [
+              "linkedin",
+              "!first_touch"
+            ],
+            "text": "LinkedIn [[linkedin]]"
+          }
+        ]
+      }
+    },
+    "reply": {
+      "link": "<a class=\"stromy-link\" href=\"[[href]]\" style=\"color:[[!t.accent]];text-decoration:none;\" target=\"_blank\">[[label]]</a>",
+      "html": "<table class=\"stromy-card\" role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" bgcolor=\"#FFFFFF\" style=\"background-color:#FFFFFF;border-collapse:collapse;font-family:[[!t.font_body]];font-size:12px;line-height:19px;\"><tr><td class=\"stromy-name\" style=\"color:[[!t.name]];font-weight:bold;\">[[name]] &middot; Stromy</td></tr><tr><td>[[!slot.links]]</td></tr></table>",
+      "slots": {
+        "links": {
+          "sep": " &middot; ",
+          "items": [
+            {
+              "when": "phone",
+              "link": {
+                "href": "tel:[[phone_digits]]",
+                "label": "[[phone]]"
+              },
+              "html": "[[!link]]"
+            },
+            {
+              "link": {
+                "href": "[[website_url]]",
+                "label": "[[website_label]]"
+              },
+              "html": "[[!link]]"
+            }
+          ]
+        }
+      },
+      "text": {
+        "sep": "\n",
+        "items": [
+          {
+            "text": "[[name]] · Stromy"
+          },
+          {
+            "sep": " · ",
+            "items": [
+              {
+                "when": "phone",
+                "text": "[[phone]]"
+              },
+              {
+                "when": "website_label",
+                "text": "[[website_label]]"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dark": {
+    "bg": "#211827",
+    "map": [
+      [
+        "#FFFFFF",
+        "#211827"
+      ],
+      [
+        "#31004F",
+        "#F5EAFF"
+      ],
+      [
+        "#61009E",
+        "#DAB5FF"
+      ],
+      [
+        "#6E6A75",
+        "#C7B7D9"
+      ],
+      [
+        "#16161A",
+        "#F5EAFF"
+      ]
+    ]
+  },
+  "pages": {
+    "states": {
+      "draft": "Draft: ",
+      "preview_ready": "Ready for installation",
+      "preview_draft": "Draft — confirm: "
+    },
+    "preview": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Signature preview</title><style>body{font-family:Arial;margin:12px}.p{padding:8px;margin:0 0 16px;border:1px solid #ccc;max-width:560px}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{overflow-wrap:anywhere}.l{background:#fff;color:#16161A}.d{background:#1f1f23;color:#e6e6ea}</style><h3>[[e.name]]</h3><p>[[preview_state]]</p><p>The default adapts where email clients retain theme CSS. Outlook paste may keep only the light fallback. The explicit dark version below is also available separately.</p><div class=\"p l\"><p>Light palette</p>[[!e.signature_html]]</div><div class=\"p d\"><p>Dark palette</p>[[!e.dark_html]]</div><div class=\"p d\"><p>CSS removed: light fallback on a dark message background</p>[[!e.signature_html]]</div><h4>Short reply signature</h4>[[!e.reply_html]]<pre>[[e.signature_text]]</pre></html>",
+    "install": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>[[e.name]] — Stromy signature</title><body style=\"margin:0;padding:0;background:#fff;\">[[!markup]]</body></html>\n",
+    "installs": [
+      {
+        "file": "[[sid]].html",
+        "key": "signature_html"
+      },
+      {
+        "file": "[[sid]]-reply.html",
+        "key": "reply_html"
+      },
+      {
+        "file": "[[sid]]-dark.html",
+        "key": "dark_html",
+        "dark": true
+      },
+      {
+        "file": "[[sid]]-dark-reply.html",
+        "key": "dark_reply_html",
+        "dark": true
+      }
+    ],
+    "index_item": "<li><strong>[[e.name]]</strong> — [[state]]<br><a href=\"preview/[[sid]].html\">Preview</a> · <a href=\"install/[[sid]].html\">Copy full signature</a> · <a href=\"install/[[sid]]-reply.html\">Copy reply signature</a> · <a href=\"install/[[sid]]-dark.html\">Dark alternative</a></li>",
+    "index": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Stromy email signatures</title><body style=\"font-family:Arial;max-width:760px;margin:24px;line-height:1.6\"><h1>Your Stromy email signature</h1><p>One shared design, individually managed in Outlook. No job titles.</p><p>The default supports automatic dark styling where retained by the email client. Pasting into Outlook may remove that CSS; the light design remains readable. The dark alternative is a fixed dark card, not automatic detection.</p><ol>[[!items]]</ol><h2>Install</h2><p>Open “Copy full signature”. Press Cmd+A, then Cmd+C. In Outlook for Mac: Outlook → Settings → Signatures → +. Name it “Stromy — Full”, paste normally with Cmd+V, and choose it as the account default for new messages. Repeat with “Copy reply signature”, name it “Stromy — Reply”, and choose it for replies/forwards.</p><p>For Outlook on the web: <a href=\"https://outlook.office.com/mail/\">Open Outlook</a> → Settings → Accounts → Signatures. Add the two signatures and choose their defaults.</p><p>Install a draft only after its missing details are confirmed. Verify the From address, all links and logo in a test email. Check Mac, web and phone separately; do not assume they sync.</p></body></html>\n",
+    "install_dark": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>[[e.name]] — Stromy signature</title><body style=\"margin:0;padding:0;background:#211827;\">[[!markup]]</body></html>\n"
+  },
+  "templates": {
+    "dir": "../templates/html",
+    "source_sender": "william",
+    "files": {
+      "email-signature.html": "signature_html",
+      "signatures/icon.fragment.html": "signature_html",
+      "signatures/text-only.fragment.html": "reply_html",
+      "signatures/mobile-plaintext.txt": "signature_text"
+    }
+  },
+  "variants": {
+    "plain": {
+      "level": "plain",
+      "links": "none"
+    },
+    "cold": {
+      "level": "styled",
+      "links": "none"
+    },
+    "warm": {
+      "level": "logo",
+      "links": "none"
+    },
+    "full": {
+      "level": "logo",
+      "links": "full"
+    },
+    "reply": {
+      "level": "reply",
+      "links": "full"
+    }
+  },
+  "signature_policy": {
+    "first_touch": "cold",
+    "follow_up": "cold",
+    "prospect_reply": "warm",
+    "home_reply": "warm",
+    "manual": "full",
+    "manual_reply": "reply"
+  },
+  "activation": {
+    "campaigns": {}
+  }
+}
