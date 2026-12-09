@@ -11,9 +11,9 @@
     "toolkit",
     "toolkit-mcp"
   ],
-  "generated_at": "2026-11-09T13:52:41Z",
-  "parent_sha": "ada49369ba1f98a85d277bf86fc98f4d0b8dfa26",
+  "generated_at": "2026-12-09T16:46:26Z",
+  "parent_sha": "ac278528a5eaea84cb703a923b10f7e57672ab0f",
   "repo": "stromy-org/stromy-plugin",
   "schema": 1,
-  "seq": 4
+  "seq": 5
 }
