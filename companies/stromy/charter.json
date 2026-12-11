@@ -1675,7 +1675,60 @@
         "freshness": "current",
         "note": "L2 voice profile — restrained, evidence-first, Economist-register; hype bans mirror guidelines.md"
       }
-    ]
+    ],
+    "motion": {
+      "status": "proposed",
+      "provenance": "derived",
+      "feel": "Quick and quiet in use; one expressive moment: the dot field breathes once, settles outward and holds at rest.",
+      "class": "balanced",
+      "source": "decided 2026-12-11 by the coordinator at William's request (judge on the merits): interface motion stays quick (feedback 120 ms, exit 200 ms, enter 400 ms, as the live site has today) and the brand's expression is carried by one signature moment (1200 ms dot-field breath). Exit uses a soft accelerate curve. Supersedes the C12 derived 'measured' scale, which slowed every interaction",
+      "signature": {
+        "moving": "The dot field breathes once — rings settling outward from the podium — and comes to rest with a single indigo focal dot still lit. The ensemble rises, then holds.",
+        "still": "The dot field at rest: concentric rings fully settled outward from the podium, a single indigo focal dot still lit."
+      },
+      "durations": {
+        "feedback": 120,
+        "enter": 400,
+        "exit": 200,
+        "signature": 1200,
+        "stagger": 60
+      },
+      "easings": {
+        "enter": [
+          0.16,
+          1,
+          0.3,
+          1
+        ],
+        "exit": [
+          0.4,
+          0,
+          1,
+          1
+        ],
+        "standard": [
+          0.65,
+          0,
+          0.35,
+          1
+        ],
+        "feedback": [
+          0.25,
+          0.1,
+          0.25,
+          1
+        ]
+      }
+    },
+    "web": {
+      "status": "proposed",
+      "provenance": "derived",
+      "source": "derived (ORG-PLAN-830 C12): focusColour is the accent on the page ground (10.49:1, text-grade, passes the 3.0 non-text floor; 7.46:1 on backgroundAlt); fluidType.ratio_large is website.typography.headingScale. UI voice and pointer left out: no canonical UI strings or pointer recorded",
+      "focusColour": "#61009E",
+      "fluidType": {
+        "ratio_large": 1.35
+      }
+    }
   },
   "templates": {
     "html": {
