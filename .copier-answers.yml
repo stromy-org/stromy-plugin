@@ -71,6 +71,6 @@ mcp_servers:
     url: https://toolkit-mcp.agreeablesand-310c38a5.swedencentral.azurecontainerapps.io/mcp
 plugin_name: Stromy Deliverables
 plugin_slug: stromy
-provider_targets: openai,codex,claude,cursor,copilot,vscode,kiro
+provider_targets: openai,codex,claude,cursor,copilot,vscode,kiro,antigravity
 repo_slug: stromy-plugin
 version: 0.1.0

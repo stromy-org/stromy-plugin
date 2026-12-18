@@ -13,7 +13,8 @@
         "cursor",
         "copilot",
         "vscode",
-        "kiro"
+        "kiro",
+        "antigravity"
       ],
       "_connector": true,
       "_notes": "Signed-in connector (Entra, ORG-PLAN-598): standard MCP OAuth 2.1, so every host the package targets signs in through its own redirect. Hosted format skills are fetched at runtime via fs_read from the stromy-format MCP."
@@ -28,7 +29,8 @@
         "cursor",
         "copilot",
         "vscode",
-        "kiro"
+        "kiro",
+        "antigravity"
       ],
       "_codex_via": "mcp-remote",
       "_gemini_via": "mcp-remote",
@@ -44,7 +46,8 @@
         "cursor",
         "copilot",
         "vscode",
-        "kiro"
+        "kiro",
+        "antigravity"
       ],
       "_codex_via": "mcp-remote",
       "_gemini_via": "mcp-remote",
@@ -60,7 +63,8 @@
         "cursor",
         "copilot",
         "vscode",
-        "kiro"
+        "kiro",
+        "antigravity"
       ],
       "_connector": true
     },
@@ -74,7 +78,8 @@
         "cursor",
         "copilot",
         "vscode",
-        "kiro"
+        "kiro",
+        "antigravity"
       ],
       "_connector": true
     },
@@ -88,7 +93,8 @@
         "cursor",
         "copilot",
         "vscode",
-        "kiro"
+        "kiro",
+        "antigravity"
       ],
       "_connector": true
     },
@@ -102,7 +108,8 @@
         "cursor",
         "copilot",
         "vscode",
-        "kiro"
+        "kiro",
+        "antigravity"
       ],
       "_connector": true
     }
