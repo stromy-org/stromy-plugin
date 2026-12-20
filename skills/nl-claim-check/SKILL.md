@@ -1,33 +1,33 @@
 ---
-name: nl-accountability
-description: "Track what Dutch ministers and cabinets formally committed to, and classify each commitment's delivery status (Kept/Compromised/Stalled/Deferred/Broken/Not-yet-testable) with cited evidence, cross-checked against Rijksfinanciën budget appropriations and CBS outcome statistics. Use when the user asks what a minister promised vs delivered, wants a coalition-agreement scorecard, needs toezeggingen delivery tracked for a client brief, or wants a said-vs-done ledger. Do NOT use for adversarial contradiction-hunting or angle-finding on a topic (→ nl-tensions), single-claim fact-checking (→ nl-evidence-grounding) or for open-ended topic/dossier monitoring (→ nl-gov-data). Needs a frozen, bounded commitment corpus — a comprehensive tracker, not a spot-check."
+name: nl-claim-check
+description: "Fact-check one to five Dutch policy claims or figures against the official record (CBS statistics, Rijksfinanciën budget phases, kamerstukken, Rechtspraak) into a source-cited Evidence Dossier with a fixed-vocabulary triangulation verdict. Use whenever the user asks 'is this claim true', wants a minister's statement or stated figure verified, wants a number grounded in the official record, or asks what CBS says about X. A targeted fact-check, not a monitoring stream. Not for: pledge-delivery tracking across a commitment corpus (→ nl-commitment-scorecard); contradiction-mining across a topic (→ nl-tensions); a full policy landscape survey (→ nl-policy-legislative-landscape); how officials portray a subject (→ nl-issue-framing)."
 metadata:
-  stromy-client-summary: "Check what Dutch ministers promised against what was actually delivered, with sources."
+  stromy-client-summary: "Fact-check a Dutch policy claim or figure against the official record."
 ---
 <!--
   GENERATED FILE — DO NOT EDIT.
   Owner:       scripts/sync-mcp-skill-stubs.py (via sync-on-mcp-skill-change.yml)
-  Source:      MCPs/nl-gov-data/skills/nl-accountability/SKILL.md
+  Source:      MCPs/nl-gov-data/skills/nl-claim-check/SKILL.md
   This workflow pushes DIRECT to this repo's main — a local edit here will be
   overwritten or rejected non-fast-forward. Edit the source, push, then:
     gh workflow run sync-on-mcp-skill-change.yml -R stromy-org/stromy-org
   Hand-authored skill? Set `_local: true` in frontmatter instead.
 -->
 
-# Accountability (MCP-hosted skill)
+# Claim check (MCP-hosted skill)
 
 This skill's full instructions are hosted on the `nl-gov-data` MCP server. Do not hardcode workflow logic locally — always fetch the live version from the MCP.
 
 ## Loading instructions
 
 1. Read the main skill instructions:
-   → call the `fs_read` tool on the `nl-gov-data` MCP with `path="skills/nl-accountability/SKILL.md"`.
+   → call the `fs_read` tool on the `nl-gov-data` MCP with `path="skills/nl-claim-check/SKILL.md"`.
 
    **Read it to the end.** `fs_read` returns one page at a time. If the result's `next_offset_chars` is not null — or the returned text ends in a `<<< PARTIAL READ … >>>` block — the body is incomplete: call `fs_read` again with `offset_chars` set to that value and concatenate, repeating until it comes back null. Do **not** start work on a partial skill body. Hard rules and anti-patterns often sit in the final third, and a partial read fails silently — it looks like a complete skill.
 
 2. Discover reference files (and any other skill assets), then read on demand:
-   → call `fs_list` with `path="skills/nl-accountability"` (and `path="skills/nl-accountability/references"`),
-   → call `fs_read` with `path="skills/nl-accountability/references/<file>"`.
+   → call `fs_list` with `path="skills/nl-claim-check"` (and `path="skills/nl-claim-check/references"`),
+   → call `fs_read` with `path="skills/nl-claim-check/references/<file>"`.
 
 Follow the instructions returned by the MCP exactly.
 
