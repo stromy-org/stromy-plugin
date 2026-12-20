@@ -1,33 +1,33 @@
 ---
-name: nl-evidence-grounding
-description: "Fact-check one Dutch policy claim or figure against the official record — CBS statistics, Rijksfinanciën budget phases, kamerstukken, Rechtspraak — into a source-cited Evidence Dossier with a fixed-vocabulary triangulation verdict. Use whenever the user asks 'is this claim true', wants a minister's statement or stated figure verified, wants a number grounded in the official record, or asks what CBS says about X. Handles 1-5 bounded claims — a targeted fact-check, not a monitoring stream. Not for: pledge-delivery tracking across a commitment corpus (→ nl-accountability); contradiction-mining across a topic (→ nl-tensions); a full policy landscape survey (→ nl-policy-legislative-landscape)."
+name: nl-bill-passage-forecast
+description: "Forecast whether ONE Dutch bill will pass: its dossier's phase, timeline, moties and votes, EU forcing function, and a framed passage forecast (likelihood band, decisive variable, assumptions, two scenarios, base rate). Use for 'will it pass', 'passage signals', 'bill outlook', 'dossier {number}', 'wetsvoorstel', 'where does bill X stand and will it pass'. Not for: recurring watching or alerts on dossiers (use nl-policy-alerts); a client-ready brief on a file's mechanics and politics without a forecast (use nl-dossier-brief); individual-MP defection risk or stakeholder maps (use nl-parliamentary-positioning); 6-36 month foresight across topics (use nl-horizon-scan); a quick one-off status lookup with no forecast (use nl-gov-data)."
 metadata:
-  stromy-client-summary: "Fact-check a Dutch policy claim or figure against the official record."
+  stromy-client-summary: "Get a deep brief on one Dutch legislative file: where it stands, what happened, and how likely it is to pass."
 ---
 <!--
   GENERATED FILE — DO NOT EDIT.
   Owner:       scripts/sync-mcp-skill-stubs.py (via sync-on-mcp-skill-change.yml)
-  Source:      MCPs/nl-gov-data/skills/nl-evidence-grounding/SKILL.md
+  Source:      MCPs/nl-gov-data/skills/nl-bill-passage-forecast/SKILL.md
   This workflow pushes DIRECT to this repo's main — a local edit here will be
   overwritten or rejected non-fast-forward. Edit the source, push, then:
     gh workflow run sync-on-mcp-skill-change.yml -R stromy-org/stromy-org
   Hand-authored skill? Set `_local: true` in frontmatter instead.
 -->
 
-# Evidence grounding (MCP-hosted skill)
+# Bill passage forecast (MCP-hosted skill)
 
 This skill's full instructions are hosted on the `nl-gov-data` MCP server. Do not hardcode workflow logic locally — always fetch the live version from the MCP.
 
 ## Loading instructions
 
 1. Read the main skill instructions:
-   → call the `fs_read` tool on the `nl-gov-data` MCP with `path="skills/nl-evidence-grounding/SKILL.md"`.
+   → call the `fs_read` tool on the `nl-gov-data` MCP with `path="skills/nl-bill-passage-forecast/SKILL.md"`.
 
    **Read it to the end.** `fs_read` returns one page at a time. If the result's `next_offset_chars` is not null — or the returned text ends in a `<<< PARTIAL READ … >>>` block — the body is incomplete: call `fs_read` again with `offset_chars` set to that value and concatenate, repeating until it comes back null. Do **not** start work on a partial skill body. Hard rules and anti-patterns often sit in the final third, and a partial read fails silently — it looks like a complete skill.
 
 2. Discover reference files (and any other skill assets), then read on demand:
-   → call `fs_list` with `path="skills/nl-evidence-grounding"` (and `path="skills/nl-evidence-grounding/references"`),
-   → call `fs_read` with `path="skills/nl-evidence-grounding/references/<file>"`.
+   → call `fs_list` with `path="skills/nl-bill-passage-forecast"` (and `path="skills/nl-bill-passage-forecast/references"`),
+   → call `fs_read` with `path="skills/nl-bill-passage-forecast/references/<file>"`.
 
 Follow the instructions returned by the MCP exactly.
 
