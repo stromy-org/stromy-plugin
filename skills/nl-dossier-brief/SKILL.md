@@ -1,6 +1,6 @@
 ---
 name: nl-dossier-brief
-description: "End-to-end method for a client-ready brief on one Dutch policy file or funding scheme, built only from the official record: frame three angles, research each, verify adversarially, then structure the pages and hand off to a document formatter. Use when asked for a dossier brief, a promised-versus-delivered brief with mechanics and politics, or a formatted file overview with every claim cited. Not for a single bill's passage forecast (→ nl-dossier-tracker), a pledge ledger alone (→ nl-accountability), one fact check (→ nl-evidence-grounding), or recurring alerts (→ nl-monitor)."
+description: "End-to-end method for a client-ready brief on one Dutch policy file or funding scheme, built only from the official record: frame three angles, research each, verify adversarially, then structure the pages and hand off to a document formatter. Use when asked for a dossier brief, a promised-versus-delivered brief with mechanics and politics, or a formatted file overview with every claim cited. Not for a single bill's passage forecast (→ nl-bill-passage-forecast), a pledge ledger alone (→ nl-commitment-scorecard), one fact check (→ nl-claim-check), or recurring alerts (→ nl-policy-alerts)."
 metadata:
   stromy-client-summary: "Get a finished, cited brief on a Dutch policy file: what was promised, how it works, who stands where."
 ---
