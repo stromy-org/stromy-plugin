@@ -1,6 +1,6 @@
 ---
 name: kit-research-apify
-description: "Agent-driven web research and data extraction via the official Apify MCP (bring-your-own-key). Use when asked to gather data on a topic from the web, search the live web for current information, scrape or crawl a site or URL list, extract structured records (directories, specs, profiles), or run a competitor/market scan — then turn results into a branded deliverable. Drives a short list of vetted Apify actors with hard per-run caps and a confirm-before-large-pull step, reshapes output into the standard envelope, and hands off to a format-* skill for the document."
+description: "Agent-driven web research and data extraction via the official Apify MCP (bring-your-own-key). Use when asked to gather data on a topic from the web, search the live web for current information, scrape or crawl a site or URL list, extract structured records (directories, specs, profiles), or run a competitor/market scan — then turn results into a branded deliverable. Drives a short list of vetted Apify actors with hard per-run caps and a confirm-before-large-pull step, reshapes output into the standard envelope, and hands off to a format-* skill for the document. Not for one named person's contact details (use kit-prospect-contact) or EU funding calls and beneficiaries (use eu-funding-map)."
 metadata:
   stromy-client-summary: "Gather live web data on your own Apify account, with a cost check before any large pull, ready to feed a document."
 ---
