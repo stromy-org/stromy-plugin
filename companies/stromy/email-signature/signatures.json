@@ -2,9 +2,10 @@
   "william": {
     "sender_id": "william",
     "name": "William Masquelier",
-    "mailbox_role": "Primary mailbox verified with Microsoft Graph /me on 2026-10-22. The .nl alias needs its own matching signature if used. The NL outreach sends from the .nl alias; the builder swaps the mailbox in the signature.",
+    "mailbox_role": "Primary mailbox verified with Microsoft Graph /me on 2026-10-22. Mail from an alias (.ai, .nl, .be) carries the same signature with that address in it; the website stays stromy.com.au. The NL outreach sends from the .nl alias.",
     "mailbox": "william.masquelier@stromy.com.au",
     "aliases": [
+      "william.masquelier@stromy.ai",
       "william.masquelier@stromy.nl",
       "william.masquelier@stromy.be"
     ],
@@ -137,7 +138,11 @@
     "name": "Corentin Merlé",
     "mailbox_role": "Email and phone verified in Outlook Contacts 2026-10-22. Identity and Stromy branding confirmed by operator in this conversation.",
     "mailbox": "corentin.merle@stromy.com.au",
-    "aliases": [],
+    "aliases": [
+      "corentin.merle@stromy.ai",
+      "corentin.merle@stromy.nl",
+      "corentin.merle@stromy.be"
+    ],
     "ready": true,
     "pending_fields": [],
     "signature_html": "<table class=\"stromy-card\" role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" bgcolor=\"#FFFFFF\" style=\"border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;background-color:#FFFFFF;\"><tr><td valign=\"top\" style=\"padding:8px 10px 8px 8px;width:72px;\"><img src=\"https://www.stromy.com.au/brand/stromy-signature-logo.png\" width=\"72\" height=\"55\" alt=\"Stromy\" border=\"0\" style=\"display:block;border:0;outline:none;width:72px;height:55px;font-family:Georgia, 'Times New Roman', serif;font-size:16px;line-height:55px;font-weight:bold;color:#31004F;\"></td><td class=\"stromy-rule\" width=\"2\" style=\"width:2px;background-color:#61009E;font-size:0;line-height:0;\">&nbsp;</td><td valign=\"top\" style=\"padding:8px 8px 8px 10px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;\"><tr><td class=\"stromy-name\" style=\"font-family:Georgia, 'Times New Roman', serif;font-size:17px;line-height:22px;font-weight:bold;color:#31004F;\">Corentin Merlé</td></tr><tr><td class=\"stromy-meta\" style=\"font-family:Arial, Helvetica, sans-serif;font-size:11px;line-height:18px;letter-spacing:1px;color:#6E6A75;padding:0 0 6px 0;\">STROMY</td></tr><tr><td><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;\"><tr><td style=\"padding:0 0 2px 0;font-family:Arial, Helvetica, sans-serif;font-size:12px;line-height:18px;color:#16161A;\" valign=\"top\"><a class=\"stromy-link\" href=\"tel:+32485855387\" style=\"color:#61009E;text-decoration:none;\" target=\"_blank\">+32 485 85 53 87</a></td></tr><tr><td style=\"padding:0 0 2px 0;font-family:Arial, Helvetica, sans-serif;font-size:12px;line-height:18px;color:#16161A;\" valign=\"top\"><a class=\"stromy-link\" href=\"mailto:corentin.merle@stromy.com.au\" style=\"color:#61009E;text-decoration:none;\" target=\"_blank\">corentin.merle@stromy.com.au</a></td></tr><tr><td style=\"padding:0 0 2px 0;font-family:Arial, Helvetica, sans-serif;font-size:12px;line-height:18px;color:#16161A;\" valign=\"top\"><a class=\"stromy-link\" href=\"https://www.stromy.com.au/\" style=\"color:#61009E;text-decoration:none;\" target=\"_blank\">stromy.com.au</a></td></tr><tr><td style=\"padding:0 0 2px 0;font-family:Arial, Helvetica, sans-serif;font-size:12px;line-height:18px;color:#16161A;\" valign=\"top\"><a class=\"stromy-link\" href=\"https://www.linkedin.com/in/corentinmerle/\" style=\"color:#61009E;text-decoration:none;\" target=\"_blank\">LinkedIn</a></td></tr></table></td></tr><tr><td class=\"stromy-tagline\" style=\"font-family:Georgia, 'Times New Roman', serif;font-size:12px;line-height:18px;font-style:italic;color:#31004F;padding:6px 0 0 0;\">Stromy &middot; Intelligence, Orchestrated.</td></tr></table></td></tr></table>",
