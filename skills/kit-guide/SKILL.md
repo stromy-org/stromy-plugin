@@ -1,6 +1,6 @@
 ---
 name: kit-guide
-description: "Explain and route the Toolkit connector: which kit-* skill fits a request among proposal and bid writing (kit-proposal), finding contact details for one named person (kit-prospect-contact) and optional web research on your own Apify account (kit-research-apify, only where your plugin includes it); what each will and will not do, and how a draft hands over to a document format. Use when a client asks how the proposal skill works, what the Toolkit connector is, how to set up or cost web research, or which kit-* skill fits a request. Does no proposal, contact or research work itself."
+description: "Explain and route the Toolkit connector: which kit-* skill fits a request among proposal and bid writing (kit-proposal), finding contact details for one named person (kit-prospect-contact), optional web research on your own Apify account (kit-research-apify, only where your plugin includes it) and keeping your daily news digest (kit-media-monitor, only where your plugin includes it); what each will and will not do, and how a draft hands over to a document format. Use when a client asks how the proposal skill works, what the Toolkit connector is, how to set up or cost web research, or which kit-* skill fits a request. Does no proposal, contact or research work itself."
 ---
 <!--
   GENERATED FILE — DO NOT EDIT.
