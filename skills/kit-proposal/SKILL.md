@@ -1,6 +1,6 @@
 ---
 name: kit-proposal
-description: "Build production-quality consulting proposals, executive briefs, and bid documents. Supports 5 proposal archetypes (Corporate, Consultant, Entrepreneur, Creative, Minimal) with quick-setup and full intake workflows. Format-agnostic — handles proposal strategy, content assembly, and quality validation, then produces the final document in the requested output format (DOCX, PPTX, PDF). Use when creating new proposals, revising existing ones, merging sections, or condensing documents."
+description: "Plan, write or revise a consulting proposal, executive brief or bid document: the audience, the decision it asks for, the argument and the supporting evidence, with 5 proposal archetypes (Corporate, Consultant, Entrepreneur, Creative, Minimal) and quick-setup or full intake workflows. Use when the argument or substantive copy needs work: a new proposal, revising or shortening an existing one, or merging sections. Hands approved content to the format workflow for the final DOCX, PPTX or PDF. Not for an outline or rendering plan alone (use format-prepare-document) or editing a Word file (use format-docx)."
 metadata:
   stromy-client-summary: "Plan and write a branded proposal, executive brief or bid document, then hand it to the right format for delivery."
 ---
