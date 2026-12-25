@@ -661,6 +661,53 @@
           }
         }
       }
+    },
+    "motion": {
+      "feel": "Quick and quiet in use; one expressive moment: the dot field breathes once, settles outward and holds at rest.",
+      "class": "balanced",
+      "signature": {
+        "moving": "The dot field breathes once — rings settling outward from the podium — and comes to rest with a single indigo focal dot still lit. The ensemble rises, then holds.",
+        "still": "The dot field at rest: concentric rings fully settled outward from the podium, a single indigo focal dot still lit."
+      },
+      "durations": {
+        "feedback": 120,
+        "enter": 400,
+        "exit": 200,
+        "signature": 1200,
+        "stagger": 60
+      },
+      "easings": {
+        "enter": [
+          0.16,
+          1,
+          0.3,
+          1
+        ],
+        "exit": [
+          0.4,
+          0,
+          1,
+          1
+        ],
+        "standard": [
+          0.65,
+          0,
+          0.35,
+          1
+        ],
+        "feedback": [
+          0.25,
+          0.1,
+          0.25,
+          1
+        ]
+      }
+    },
+    "web": {
+      "focusColour": "#61009E",
+      "fluidType": {
+        "ratio_large": 1.35
+      }
     }
   },
   "surfaceExpression": {
@@ -3858,6 +3905,6 @@
       "photo"
     ],
     "images_count": 68,
-    "sha256": "e5b24adab7c74eb3089e1cc16d8f5afafe626a0a2b4a3605ece58c96a67fe2e0"
+    "sha256": "78f9dc74b6cb6087750b1349706c370fe5ef4dde1920d8eaba41ee3ee0a5d237"
   }
 }
