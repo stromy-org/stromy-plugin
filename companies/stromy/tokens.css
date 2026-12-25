@@ -598,3 +598,18 @@
   --color-text: var(--stromy-neutral-900);
   --color-text-light: var(--stromy-neutral-600);
 }
+
+/* style tokens: generated from style_profile by brand_compile.py, never edited here */
+:root {
+  --style-radius-sm: 4px;
+  --style-radius-md: 6px;
+  --style-radius-lg: 8px;
+  --style-rule-weight: 1px;
+  --style-rule-style: solid;
+  --style-space-step: 12px;
+  --style-type-scale: 1.333;
+  --style-heading-weight: 500;
+  --style-heading-case: none;
+  --style-heading-tracking: -0.01em;
+  --style-shadow: 0 4px 14px rgba(11,11,12,0.10);
+}
