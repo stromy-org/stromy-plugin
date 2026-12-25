@@ -1,0 +1,32 @@
+{
+  "display_name": "Stromy",
+  "colors": {
+    "primary": "#31004f",
+    "accent": "#61009e",
+    "ink": "#16161a",
+    "surface": "#ffffff",
+    "muted": "#6e6a75"
+  },
+  "fonts": {
+    "heading": {
+      "family": "Fraunces",
+      "fallback": "Georgia, Times New Roman, serif"
+    },
+    "body": {
+      "family": "Plus Jakarta Sans",
+      "fallback": "Segoe UI, Arial, sans-serif"
+    }
+  },
+  "logo": {
+    "light": {
+      "sha256": "627a6d28f12c6889d619124d5dc4c96b3fecf1eead0fd4624599231254ef3425",
+      "format": "svg"
+    },
+    "dark": {
+      "sha256": "db941dd3a3a883959b293f3a026d9473eaa83dd71405d74b61e118da6cd190e6",
+      "format": "svg"
+    }
+  },
+  "radius": 6,
+  "accentDevice": "none"
+}
