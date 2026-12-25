@@ -113,7 +113,7 @@ Minimum clear space equals the height of one dome row on all sides.
 | Concert Black | `#0B0B0C` | Primary dark ground |
 | Dark Amethyst | `#31004F` | Brand colour, headers, structure |
 | Indigo | `#61009E` | Signal accent, highlights, the dome's focal dot |
-| Cream | `#F4EFE6` | Report paper, light UI surfaces |
+| Cream | `#F4F1EA` | Report paper, light UI surfaces (`--content-surface-light`; the older `--stromy-neutral-50` still holds `#F4EFE6` until the brand's switch) |
 | White | `#FFFFFF` | High-contrast light surface |
 
 ### Supporting
