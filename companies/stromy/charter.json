@@ -1030,24 +1030,6 @@
     "arrowColor": "#5C5C66",
     "labelFontSize": 14
   },
-  "placeholderPolicy": {
-    "brandFields": [
-      "brandName",
-      "tagline",
-      "domain",
-      "logoPath"
-    ],
-    "externalFields": [
-      "sender.name",
-      "sender.title",
-      "sender.email",
-      "sender.phone",
-      "sender.mobile",
-      "sender.address"
-    ],
-    "fallback": "placeholders",
-    "placeholderFormat": "{{fieldName}}"
-  },
   "identity": {
     "archetype": {
       "primary": "sage",
