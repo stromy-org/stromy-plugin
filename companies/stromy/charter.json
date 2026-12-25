@@ -1721,5 +1721,17 @@
       "linkedin-person-001": "social/linkedin/mark-field-profile@2x.png",
       "linkedin-company": "social/linkedin/transformation-company@2x.png"
     }
-  }
+  },
+  "decidedDefault": [
+    {"token": "--text-display-xl", "reason": "The type scale in guidelines.md sets Display XL at 48px."},
+    {"token": "--text-display-lg", "reason": "The type scale in guidelines.md sets Display LG at 36px."},
+    {"token": "--text-display-md", "reason": "The type scale in guidelines.md sets Display MD at 24px."},
+    {"token": "--text-display-sm", "reason": "The type scale in guidelines.md sets Display SM at 20px."},
+    {"token": "--text-heading", "reason": "The type scale in guidelines.md sets the heading at 18px."},
+    {"token": "--text-body", "reason": "The type scale in guidelines.md sets body text at 15px."},
+    {"token": "--text-body-sm", "reason": "The type scale in guidelines.md sets small body text at 13px."},
+    {"token": "--text-caption", "reason": "The type scale in guidelines.md sets mono captions at 12px."},
+    {"token": "--text-overline", "reason": "The type scale in guidelines.md sets overlines at 11px."},
+    {"token": "--ease-out", "reason": "The charter's entry easing is this curve (expression.motion.easings.enter)."}
+  ]
 }
